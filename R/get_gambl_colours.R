@@ -202,7 +202,16 @@ get_gambl_colours <- function(classification = "all",
     C5 = "#E14630"
   )
   
-  all_colours[["DLBClass"]] <- all_colours[["chapuy_classifier"]]
+  # DLBClass (Chapuy 2025) uses its own shades of the Chapuy 2018 cluster hues: those of DLBclass-tool's plots
+  # (src/tool_functions.py); C0 kept from chapuy_classifier
+  all_colours[["DLBClass"]] <- c(
+    C0 = "#bebebe",
+    C1 = "#803e98",
+    C2 = "#00a4d1",
+    C3 = "#f29123",
+    C4 = "#4d872d",
+    C5 = "#dd2929"
+  )
   
   all_colours[["lacy_classifier"]] <- all_colours[["hmrn"]]
   all_colours[["lymphly"]] <- c(
