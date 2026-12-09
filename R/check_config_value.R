@@ -44,8 +44,10 @@ check_config_value = function(config_key){
 #'
 #' @export
 check_config_and_value <- function(config_key,config_name) {
-  # Check if config.yml is in working directory
-  if (file.exists("config.yml")) {
+  # Check if config.yml is in working directory, or R_CONFIG_FILE names one (config::get() reads it; GAMBLR.results
+  # points it at its shipped config.yml on load when there is no local one, which also works under
+  # devtools::load_all(), where system.file() below can't see the source tree's inst/extdata)
+  if (file.exists("config.yml") || nzchar(Sys.getenv("R_CONFIG_FILE"))) {
     if(missing(config_name)){
       config_list <- config::get()  
     }else{
